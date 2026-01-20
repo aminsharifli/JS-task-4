@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <input type="number" id="req" placeholder="Ədəd daxil et">
+        <button onclick="hesab ()">Fibonacci</button>
+        <span id="cvb"></span>
+        <br>
+        <br>
+        <br>
+        <input type="number" id="kok" placeholder="Ədəd daxil et">
+        <button onclick="kokTap()">Kvadrat kök</button>
+        <span id="netice"></span>
+        <br>
+        <br>
+        <br>
+        <input type="number" id="tekcut" placeholder="Ədəd daxil et">
+        <button onclick="tekCutTap()">Tək / Cüt</button>
+        <span id="ntc"></span>
+        <script>
+            let req = document.getElementById('req')
+            let cvb = document.getElementById('cvb')
+
+            function hesab() {
+                let n = +req.value
+                let a = 0
+                let b = 1
+                let son = a
+                if(n > 1){
+                    son += ", " + b
+                }
+                for(let i = 3; i <= n; i++){
+                    let c = a + b
+                    son += ", " + c
+                    a = b
+                    b = c
+                }
+                cvb.innerHTML = son
+            }
+
+            let kok = document.getElementById('kok')
+            let netice = document.getElementById('netice')
+
+            function kokTap(){
+                let eded = +kok.value
+
+                for(let i = 1; i * i <= eded; i++){
+                    if(i * i === eded){
+                        netice.innerHTML = " = " + i
+                    }
+                    else{
+                        netice.innerHTML= 'Bu ədədin kvadrat kökü yoxdur'
+                    }
+                }
+            }
+            let tekcut = document.getElementById('tekcut')
+            let ntc = document.getElementById('ntc')
+
+            function tekCutTap(){
+                let eded = +tekcut.value
+
+                if(eded % 2 === 0){
+                    ntc.innerHTML = "Cüt ədəddir"
+                } else {
+                    ntc.innerHTML = "Tək ədəddir"
+                }
+            }
+        </script>
+    </body>
+</html>
